@@ -1,21 +1,31 @@
 using UnityEngine;
 
-// 클릭 시 카피바라가 맞게
+// 클릭으로 맞는 카피바라. 맞으면 대미지만큼 골드를 올리고, 움찔하며 빨갛게 번쩍인다.
 public class Capybara : MonoBehaviour
 {
-    // 카피바라를 때리는 방법
-    // 사용자의 마우스 클릭
-    // 자동 클릭
-    // 스페이스바
-    // 이 모든 것은 상호작용에 의해서 이루어지는데, 떄리는 것은 카피바라가 아니기 때문에, 책임을 카피바라가 아니라 분리를 해둘거임
+    private ScaleFeedback _scaleFeedback;
+    private FlashFeedback _flashFeedback;
 
-    public void Click()
+    private void Awake()
     {
-
+        // 자식(Visual)에 붙은 연출 컴포넌트를 찾아 둔다.
+        _scaleFeedback = GetComponentInChildren<ScaleFeedback>();
+        _flashFeedback = GetComponentInChildren<FlashFeedback>();
     }
 
     public void Hit(double damage)
     {
+        // 대미지가 0 이하면 아무것도 하지 않는다.
+        if (damage <= 0)
+        {
+            return;
+        }
+
+        // 대미지만큼 골드를 올린다.
         GameManager.Instance.AddGold(damage);
+
+        // 움찔과 번쩍임 연출을 재생한다.
+        _scaleFeedback.PlayScale();
+        _flashFeedback.PlayFlash();
     }
 }
