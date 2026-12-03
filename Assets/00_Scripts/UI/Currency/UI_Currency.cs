@@ -26,7 +26,7 @@ public class UI_Currency : MonoBehaviour
     // 현재 골드와 젬을 텍스트에 표시한다
     private void Refresh()
     {
-        _goldText.text = GameManager.Instance.Gold.ToString("N0");
+        _goldText.text = GameManager.Instance.Gold.ToFormattedString();
         _gemText.text = GameManager.Instance.Gem.ToString("N0");
     }
 }

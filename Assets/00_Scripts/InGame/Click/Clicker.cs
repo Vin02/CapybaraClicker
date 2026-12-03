@@ -33,7 +33,8 @@ public class Clicker : MonoBehaviour
         // 콜라이더에 카피바라가 있으면 타격한다
         if (hitCollider.TryGetComponent(out Capybara capybara))
         {
-            capybara.Hit(GameManager.Instance.ClickPower);
+            ClickInfo clickInfo = new ClickInfo(GameManager.Instance.ClickPower, worldPosition, ClickType.Manual);
+            capybara.Hit(clickInfo);
         }
     }
 }
