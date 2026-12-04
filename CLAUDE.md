@@ -8,8 +8,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 범위
 
-- 만드는 것: 카피바라 클릭, 오리 자동 공격, 골드와 젬, 손맛 연출과 대미지 플로터, 업그레이드 5종, 이메일 로그인과 회원가입, 출석체크 7칸, 게임 서버 저장
-- 만들지 않는 것: 피버, 동료 3종과 동료 탭, 상점·결제·광고, 룰렛·퀘스트, 랭킹·공지·펀챗, 소셜 로그인, 보너스 카피바라, 오브젝트 풀링, 통계 화면
+- 만드는 것: 카피바라 클릭, 오리 자동 공격, 골드와 젬, 손맛 연출과 대미지 플로터, 대미지 플로터와 Effect의 오브젝트 풀링, 업그레이드 5종, 이메일 로그인과 회원가입, 출석체크 7칸, 게임 서버 저장
+- 만들지 않는 것: 피버, 동료 3종과 동료 탭, 상점·결제·광고, 룰렛·퀘스트, 랭킹·공지·펀챗, 소셜 로그인, 보너스 카피바라, 대미지 플로터와 Effect 외의 오브젝트 풀링, 통계 화면
 - 요청에 없는 기능은 추가하지 않는다.
 
 ## 용어
@@ -66,8 +66,13 @@ Unity에서 더 지키는 것:
 - 싱글톤 MonoBehaviour는 `_instance`와 `Awake`를 직접 쓰지 말고 `SingletonBehaviour<T>`(`Assets/00_Scripts/Common`)를 상속해서 만든다. `Awake`가 필요하면 `protected override`로 선언하고 `base.Awake()`를 먼저 부른다.
 - 매니저는 UI를 몰라야 한다. 매니저는 UI 클래스를 참조하지 않고 `event Action`(예: `OnCurrencyChanged`)만 노출하며, UI가 그 이벤트를 구독해 값이 바뀔 때만 갱신한다. 구독은 `Start`, 해제는 `OnDestroy`에서 한다.
 
+## 인게임 구조
+
+인게임 코드(`Assets/00_Scripts/InGame`, `Assets/00_Scripts/UI`)를 만들거나 고치기 전에 `.claude/rules/ingame.md`를 읽고 따른다.
+
 ## 작업 방식
 
 - 요청받은 범위 밖의 파일을 고치지 않는다.
 - 코드를 고친 뒤에는 Console에 컴파일 오류가 없는지 확인한다.
 - Unity Editor가 열려 있으면 `unity-editor-mcp` 도구로 재컴파일과 콘솔 확인을 할 수 있다.
+- C# 파일을 만들거나 고친 뒤에는 `dotnet format Tools/Lint/Lint.csproj --verify-no-changes --severity warn`을 돌려 통과시킨다.
